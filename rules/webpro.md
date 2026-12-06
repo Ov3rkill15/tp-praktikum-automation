@@ -36,7 +36,7 @@ Selalu rujuk bab modul yang sesuai di `playbooks/MODULWebpro.pdf` sebelum menuli
    - Jalankan migrasi ke MySQL (`php artisan migrate:fresh`) dan jalankan server lokal PHP (`php -S 127.0.0.1:8085 -t public public/index.php` jika `php artisan serve` terkendala di Windows).
 
 ## Format Laporan PDF Webpro
-Referensi tata letak: `templates/webpro/TP_MOD12_103032400104_MUHAMAD ALWAN SURYADI.pdf`.
+Referensi tata letak: `templates/webpro/template.pdf`.
 
 1. Penamaan file PDF akhir:
    `TP_MOD[XX]_[NIM]_[NAMA KAPITAL].pdf`

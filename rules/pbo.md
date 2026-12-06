@@ -36,7 +36,7 @@ Selalu rujuk bab modul yang sesuai di `playbooks/MODULPBO.pdf` sebelum menulis k
    - Deploy hasil build (`build/web`) ke `C:\xampp\tomcat\webapps\<NamaProject>` dan uji langsung melalui `http://localhost:8080/<NamaProject>/`.
 
 ## Format Laporan PDF PBO
-Referensi tata letak: `templates/pbo/TP_MOD_12_103032400104_Muhamad Alwan Suryadi.pdf`.
+Referensi tata letak: `templates/pbo/template.pdf`.
 
 1. Penamaan file PDF akhir:
    `TP_MOD_[XX]_[NIM]_[Nama Lengkap].pdf`
