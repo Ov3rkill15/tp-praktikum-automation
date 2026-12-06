@@ -38,6 +38,16 @@ Penamaan folder modul wajib menggunakan dua digit (`modul-01`, `modul-02`, ..., 
 
 ## Tahapan Eksekusi
 
+### Tahap 0: Verifikasi dan Tanya Identitas Mahasiswa (Wajib di Awal)
+1. Periksa apakah file `config/identity.md` sudah ada dan seluruh field (Nama, NIM, Kelas, Kode Asprak PBO, Kode Asprak Webpro) sudah terisi data nyata tanpa placeholder `[Isi ...]`.
+2. Jika file `config/identity.md` belum ada atau ada data yang belum lengkap, hentikan eksekusi sementara dan langsung tanyakan kepada user:
+   - Nama lengkap
+   - NIM
+   - Kelas
+   - Kode Asprak PBO dan/atau Pemrograman Web
+3. Jangan pernah mengambil atau menyalin identitas mahasiswa dari file contoh di `templates/`.
+4. Setelah user menjawab, tulis jawaban ke `config/identity.md` lalu lanjutkan ke Tahap 1.
+
 ### Tahap 1: Deteksi Input dan Modul Target
 1. Pindai `input/pbo/` dan `input/webpro/` secara berurutan dari nomor modul terkecil ke terbesar.
 2. Identifikasi nomor modul (`XX`) dari nama folder (`modul-XX`) dan konfirmasi dengan isi gambar/PDF soal di dalamnya.
@@ -48,10 +58,9 @@ Penamaan folder modul wajib menggunakan dua digit (`modul-01`, `modul-02`, ..., 
 2. Baca bagian yang sesuai dengan nomor modul yang dikerjakan (serta modul sebelumnya jika soal merujuk pada class atau struktur dari modul sebelumnya, misalnya class `JDBC` pada PBO Modul 12-14 atau templating Laravel pada Webpro Modul 11-13).
 3. Catat konvensi kode, package, nama method, struktur folder, dan library yang digunakan pada playbook.
 
-### Tahap 3: Resolusi Identitas dan Template Keluaran
-1. Cek `config/identity.md`. Jika ada, gunakan Nama, NIM, Kelas, K.Asprak PBO, dan K.Asprak Webpro dari file tersebut.
-2. Jika `config/identity.md` tidak ada, cek contoh PDF di `templates/pbo/` atau `templates/webpro/`.
-3. Pelajari urutan bagian, gaya blok kode, dan pola penamaan file PDF dari folder `templates/<matkul>/`.
+### Tahap 3: Referensi Template Keluaran
+1. Gunakan identitas mahasiswa dari `config/identity.md` yang sudah dikonfirmasi user pada Tahap 0.
+2. Pelajari urutan bagian, gaya blok kode, dan pola penamaan file PDF dari folder `templates/<matkul>/` tanpa menyalin identitas pribadi yang ada di contoh tersebut.
 
 ### Tahap 4: Implementasi Project dan Pengujian Langsung
 1. Baca seluruh kriteria minimal, ketentuan khusus, dan soal bonus pada soal. Kerjakan soal bonus selama tidak merusak alur utama.

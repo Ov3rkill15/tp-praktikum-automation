@@ -5,10 +5,11 @@ Workspace terstruktur untuk mengerjakan Tugas Pendahuluan (TP) praktikum Pemrogr
 ## Struktur Folder
 
 - `GEMINI.md`: System prompt utama yang dibaca oleh AI coding agent.
-- `WORKFLOW.md`: Alur kerja end-to-end dari input soal hingga kompilasi PDF dan verifikasi.
+- `.agents/skills/tp-praktikum/SKILL.md`: Definisi skill agar bisa langsung dipakai oleh agent (otomatis menanyakan identitas mahasiswa saat pertama kali ditarik).
+- `WORKFLOW.md`: Alur kerja end-to-end dari tanya identitas, baca playbook, hingga kompilasi PDF dan verifikasi.
 - `rules/`: Aturan penulisan dan teknis yang dipisah antara `global.md`, `pbo.md`, dan `webpro.md`.
 - `playbooks/`: Sumber belajar utama praktikum (`MODULPBO.pdf` dan `MODULWebpro.pdf`).
-- `templates/`: Contoh PDF keluaran per mata kuliah sebagai acuan struktur dan penamaan file.
+- `templates/`: Contoh PDF keluaran per mata kuliah sebagai acuan struktur dan penamaan file (bukan sumber identitas).
 - `config/`: Template identitas mahasiswa (`identity.example.md`).
 - `input/`: Tempat meletakkan file/screenshot soal berdasarkan mata kuliah dan nomor modul (`modul-01` sampai `modul-15`).
 - `output/`: Hasil project yang dapat dijalankan beserta PDF akhir siap kumpul, terurut per mata kuliah dan modul.
@@ -29,12 +30,16 @@ Untuk pengujian otomatis aplikasi dan pengambilan screenshot phpMyAdmin:
    git clone https://github.com/Ov3rkill15/tp-praktikum-automation.git
    cd tp-praktikum-automation
    ```
-2. Salin `config/identity.example.md` menjadi `config/identity.md`, lalu isi Nama, NIM, Kelas, K.Asprak PBO, dan K.Asprak Webpro milikmu.
-3. Masukkan file soal (screenshot PNG/JPG atau PDF) ke folder input sesuai mata kuliah dan minggu modulnya:
+2. Masukkan file soal (screenshot PNG/JPG atau PDF) ke folder input sesuai mata kuliah dan minggu modulnya:
    - PBO: `input/pbo/modul-14/`
    - Webpro: `input/webpro/modul-14/`
-4. Jalankan perintah ke agent di workspace ini:
-   `baca GEMINI.md dan kerjakan modul-14`
+3. Panggil agent di workspace ini (misalnya: `baca GEMINI.md dan kerjakan modul-14`).
+4. Karena file `config/identity.md` belum ada di repo hasil clone, agent akan otomatis menanyakan terlebih dahulu:
+   - Nama lengkap
+   - NIM
+   - Kelas
+   - Kode Asprak (PBO dan/atau Pemrograman Web)
+   Jawaban akan disimpan otomatis ke `config/identity.md` secara lokal (diabaikan oleh git).
 5. Setelah selesai, cek hasil project dan file PDF siap kumpul di:
    - `output/pbo/modul-14/`
    - `output/webpro/modul-14/`
