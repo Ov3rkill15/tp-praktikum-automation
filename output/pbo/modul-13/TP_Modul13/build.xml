@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="TP_Modul13" default="dist" basedir=".">
+    <description>Builds TP_Modul13 Java Web Application (Modul 12 PBO).</description>
+    <property file="nbproject/project.properties"/>
+    <property name="tomcat.home" value="C:/xampp/tomcat"/>
+
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="build/web/WEB-INF/classes"/>
+        <copy todir="build/web">
+            <fileset dir="web"/>
+        </copy>
+        <javac srcdir="src/java" destdir="build/web/WEB-INF/classes"
+               source="1.8" target="1.8" includeantruntime="false" encoding="UTF-8">
+            <classpath>
+                <pathelement location="${tomcat.home}/lib/servlet-api.jar"/>
+                <pathelement location="lib/mysql-connector-java.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="dist" depends="compile">
+        <mkdir dir="dist"/>
+        <war destfile="dist/TP_Modul13.war" webxml="web/WEB-INF/web.xml">
+            <fileset dir="build/web"/>
+        </war>
+    </target>
+</project>

@@ -1,0 +1,35 @@
+# Local personal config
+config/identity.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Laravel / PHP build & secrets
+output/webpro/**/vendor/
+output/webpro/**/node_modules/
+output/webpro/**/.env
+output/webpro/**/public/hot
+output/webpro/**/public/storage
+output/webpro/**/storage/*.key
+output/webpro/**/storage/logs/*.log
+output/webpro/**/storage/framework/cache/data/*
+output/webpro/**/storage/framework/sessions/*
+output/webpro/**/storage/framework/views/*.php
+output/webpro/**/database/database.sqlite
+
+# Java / NetBeans build artifacts
+output/pbo/**/build/
+output/pbo/**/dist/
+output/pbo/**/nbproject/private/
+*.class
+*.war
+
+# Archives & temp
+*.rar
+*.tmp
+__pycache__/
+*.pyc
